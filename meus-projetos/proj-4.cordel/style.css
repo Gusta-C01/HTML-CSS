@@ -1,55 +1,97 @@
 @charset "UTF-8";
+/* Define a codificação de caracteres do arquivo como UTF-8 (aceita acentos e cedilha).
+   Regra obrigatória: deve ser sempre a primeira linha do arquivo CSS. */
+
+@import url('https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700;900&family=Sriracha&display=swap');
+/* Baixa as fontes 'Passion One' (pesos 400, 700, 900) e 'Sriracha' direto do Google Fonts.
+   Deve vir logo no início do CSS, antes de qualquer regra de estilo. */
 
 :root{
+    /* Pseudo-classe que representa a raiz do documento (tag <html>).
+       Usada para criar variáveis globais (--nome) reutilizáveis em todo o CSS. */
     --cor1: black;
     --cor2: white;
+    --font01: 'Passion One', sans-serif; /* Fonte principal com família genérica de reserva caso falhe */
+    --font02: 'Sriracha', cursive;
 }
+
 *{
+    /* Seletor universal: seleciona absolutamente todas as tags do HTML.
+       Serve como "reset" para zerar as margens e espaçamentos externos/internos que cada navegador cria por padrão. */
     margin: 0px;
     padding: 0px;
 }
 
 header{
-    background-color: var(--cor1);
-    color: var(--cor2);
-    text-align: center;
+    background-color: var(--cor1); /* Chama a variável de cor criada no :root */
+    color: var(--cor2);            /* Define a cor padrão do texto dentro do cabeçalho */
+    text-align: center;            /* Centraliza horizontalmente todos os textos e elementos inline dentro do header */
 }
 
 header > h1{
-    padding: 30px;
+    /* O sinal '>' (seletor de filho direto) garante que afeta apenas o <h1> que está diretamente dentro do <header>. */
+    padding: 30px;                 /* Cria um respiro interno de 30px nos quatro lados (cima, direita, baixo, esquerda) */
+    font-size: 10vw;               /* Viewport Width: o tamanho da letra equivale a 10% da largura visível da janela do navegador */
+    font-family: var(--font01);    /* Aplica a fonte Passion One */
 }
-p
+
 header > p{
-    padding: 20px;
+    padding: 20px;                 /* Espaçamento interno ao redor do parágrafo do autor */
+    line-height: 2em;              /* Altura da linha igual a 2 vezes o tamanho da fonte atual deste parágrafo */
 }
+
 header a {
-    color: white;
-    text-decoration: none;
-    
+    /* Seletor descendente (sem '>'): seleciona qualquer tag <a> dentro do <header>, mesmo estando dentro de um <p>. */
+    color: white;                  /* Links não herdam a cor do pai automaticamente; precisam ser estilizados direto na tag <a> */
+    text-decoration: none;         /* Remove o sublinhado padrão que os navegadores colocam nos links */
 }
 
 header a:hover{
-    text-decoration:underline;
-}
-
-section {
-    
-
+    /* Pseudo-classe de estado: aplica este estilo somente enquanto o cursor do mouse estiver sobre o link. */
+    text-decoration:underline;     /* Faz o sublinhado reaparecer para dar feedback visual de que é clicável */
 }
 
 section > p{
-    padding: 50px;
-    
+    /* Estiliza todos os parágrafos que são filhos diretos de qualquer <section> (tanto .normal quanto .imagem). */
+    padding: 50px;                 /* Afasta o texto 50px das bordas da seção em todos os lados */
+    font-size: 3.5vw;              /* Tamanho da fonte responsivo: acompanha 3.5% da largura da tela */
+    font-family: var(--font02);    /* Aplica a fonte manuscrita Sriracha nos versos */
 }
 
 section.imagem{
-    background:black url(imagens/background001.jpg)center center no-repeat;
-    background-size: 100% 100%;
-    border: 1px solid rgb(10, 10, 137);
-    color: white;
-    
+    /* Seletor combinado: afeta apenas as tags <section> que possuem a classe="imagem". */
+    background-position: center center; /* Ancora o centro da foto no centro da seção (corta as bordas por igual ao redimensionar) */
+    background-color:black;             /* Cor de fundo de segurança exibida enquanto a imagem carrega ou se ela falhar */
+    background-repeat: no-repeat;       /* Impede que a imagem se repita lado a lado formando ladrilhos */
+    background-size: cover;             /* Faz a imagem cobrir 100% da área sem esticar nem achatar (mantém a proporção) */
+    background-attachment: fixed;       /* Fixa a imagem em relação à janela do navegador, criando o efeito Parallax ao rolar */
+    color: white;                       /* Muda a cor dos versos para branco nesta seção */
+    box-shadow: inset 6px 6px 13px 0px rgba(0, 0, 0, 0.473); /* 'inset' projeta a sombra para DENTRO da caixa (X, Y, blur, alcance, cor) */
+    padding: 50px;                      /* Espaçamento interno da seção com imagem */
 }
 
+section.imagem > p{
+    /* Estiliza especificamente o parágrafo que está dentro da seção com imagem. */
+    background-color: rgb(0, 0, 0, 0.5); /* Preto com 50% de transparência (0.5) para dar contraste e leitura sobre a foto */
+    display: inline-block;               /* Faz a caixa do <p> encolher até a largura exata do texto, em vez de ocupar 100% da tela */
+}
+
+#img01{
+    /* Seletor de ID (#): usado para aplicar a imagem exclusiva da primeira seção com foto. */
+    background-image: url(imagens/background001.jpg);
+}
+
+#img02{
+    /* Seletor de ID (#): usado para aplicar a imagem exclusiva da segunda seção com foto. */
+    background-image: url(imagens/background002.jpg);
+}
+
+footer{
+    background-color: black;
+    color: white;
+    text-align: center;            /* Centraliza o texto de créditos do rodapé */
+    padding: 10px;                 /* Pequeno respiro interno acima, abaixo e nas laterais */
+}
 
 
 

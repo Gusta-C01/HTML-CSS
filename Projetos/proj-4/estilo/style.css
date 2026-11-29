@@ -3,9 +3,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
 @font-face {
-    font-family: 'android';
-    src: url('../fontes/idroid.otf') format('opentype');
-    font-weight: normal;
+    font-family: 'android'; /* Nome que você cria para chamar essa fonte depois */
+    src: url('../fontes/idroid.otf') format('opentype'); /* '../' volta uma pasta para achar a pasta 'fontes' */
+    font-weight: normal; /* Define o peso padrão (normal ou bold) */
 }
 
 :root{
