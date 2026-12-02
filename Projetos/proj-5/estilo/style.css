@@ -18,7 +18,7 @@ header {
 
 header > h1 {
     padding-top: 50px;
-    font-variant: small-caps;
+    font-variant: small-caps; /* deixa só a primeira letra em maiusculo */
 }
 header > p {
     padding: 50px;
@@ -32,7 +32,7 @@ header a, footer a {
 }
 
 header a:hover, footer a:hover {
-    text-decoration: underline;
+    text-decoration: underline; /* deixa uma linha debaixo da palavra ao passar o mause*/
 }
 
 section {
