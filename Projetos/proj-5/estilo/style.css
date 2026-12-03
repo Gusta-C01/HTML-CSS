@@ -60,6 +60,10 @@ section {
     font-size: 3.5vw;
 }
 
+section > p {
+    padding-bottom: 2em; /* vai criar um espaço entre os paragrafos */
+}
+
 section.normal {
     background-color: white;
     color: black;
@@ -68,12 +72,30 @@ section.normal {
 section.imagem {
     background-color: rgb(51, 51, 51);
     color: white;
+    box-shadow: inset 6px 6px 13px 0px rgb(0, 0,0,0.473);
+    background-size: cover;
+    background-attachment: fixed;
+
 }
 
 section.imagem > p {
     display: inline-block;
     padding: 5px;
-    background-color: rgba(0, 0, 0, 0.253);/* deixa o fundo do paragrafo preto */
+    background-color: rgba(0, 0, 0, 0.377);/* deixa o fundo do paragrafo preto */
+    text-shadow: 1px 1px 0px black;
+}
+
+section#img01{
+    /* '../' (origem Linux/Unix, igual ao comando 'cd ..') volta um nível de pasta.
+       Usado quando o arquivo CSS está dentro de uma subpasta (ex: estilo/style.css)
+       e precisa sair dela para encontrar a pasta 'imagens/' na raiz do projeto. */
+    background-image: url('../imagens/background001.jpg');
+    background-position: right center;
+}
+
+section#img02{
+    /* Mesmo caminho relativo: sai da pasta do CSS (../) e entra na pasta 'imagens/' */
+    background-image: url('../imagens/background002.jpg');
 }
 
 footer {
