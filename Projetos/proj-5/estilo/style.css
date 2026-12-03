@@ -1,13 +1,25 @@
 @charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Google+Sans+Flex&family=Passion+One:wght@400;700;900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Google+Sans+Flex&family=Passion+One:wght@400;700;900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sriracha&display=swap');
+
+:root{
+    --fonte1:Verdana, Geneva, Tahoma, sans-serif;
+    --fonte2:'Passion One' ,cursive;
+    --fonte3: 'Sriracha', cursive;
+
+}
 
 * {
     margin: 0px;
     padding: 0px;
+    font-size: 1em;
 }
 
 html, body {
     min-height: 100vh;
     background-color: darkgray;
+    font-family: var(--fonte1);
 }
 
 header {
@@ -19,6 +31,8 @@ header {
 header > h1 {
     padding-top: 50px;
     font-variant: small-caps; /* deixa só a primeira letra em maiusculo */
+    font-family: var(--fonte2);
+    font-size: 10vw;
 }
 header > p {
     padding: 50px;
@@ -29,17 +43,21 @@ header a, footer a {
     color: white;
     text-decoration: none;
     font-weight: bolder;
+    
 }
 
 header a:hover, footer a:hover {
     text-decoration: underline; /* deixa uma linha debaixo da palavra ao passar o mause*/
 }
 
+/* Regras aplicadas a TODAS as seções (normais e com imagem) */
 section {
-    padding-top: 10vh;
-    padding-bottom: 10vh;
-    line-height: 2em;
-    padding-left: 30px;
+    padding-top: 10vh;    /* Espaçamento interno superior proporcional a 10% da altura da tela (Viewport Height) */
+    padding-bottom: 10vh; /* Espaçamento interno inferior de 10% da altura da tela, dando respiro entre as estrofes */
+    line-height: 2em;     /* Altura da linha igual a 2x o tamanho da fonte atual (evita que os versos fiquem colados) */
+    padding-left: 30px;   /* Afasta o texto 30px da borda esquerda para não encostar no canto da janela */
+    font-family: var(--fonte3);
+    font-size: 3.5vw;
 }
 
 section.normal {
@@ -53,8 +71,9 @@ section.imagem {
 }
 
 section.imagem > p {
-    width: 400px;
-    background-color: rgba(0, 0, 0, 0.253);
+    display: inline-block;
+    padding: 5px;
+    background-color: rgba(0, 0, 0, 0.253);/* deixa o fundo do paragrafo preto */
 }
 
 footer {
