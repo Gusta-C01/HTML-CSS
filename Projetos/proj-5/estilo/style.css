@@ -73,7 +73,12 @@ section.imagem {
     background-color: rgb(51, 51, 51);
     color: white;
     box-shadow: inset 6px 6px 13px 0px rgb(0, 0,0,0.473);
+    /* cover: Amplia ou reduz a imagem mantendo a proporção original até preencher 100% da área, 
+    evitando que a foto fique esticada ou achatada (corta as sobras das bordas se precisar). */
     background-size: cover;
+
+    /* fixed: Trava a imagem de fundo na tela do navegador (viewport) em vez de deixá-la rolar junto com o texto. 
+    É essa linha que cria o efeito Parallax (a página desliza como uma janela por cima da foto parada). */
     background-attachment: fixed;
 
 }
