@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabelas</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;        
+        }
+
+        table{
+            width: 400px;               /* Define a largura total da tabela (as colunas se dividem dentro desse espaço) */
+            border-collapse: collapse;  /* Junta as bordas das células numa linha única. 'separate' é o padrão (deixa um espaço entre cada célula) */
+        }
+
+        tr.linha{
+            /* Aplica cor de fundo na linha inteira (todas as células <td> dentro dessa <tr> herdam essa cor) */
+            background-color: gray;
+        }
+
+        td{
+            /* As bordas de uma tabela em HTML são aplicadas diretamente nas células (<td> ou <th>), e não na tag <table> */
+            border: 1px solid black;
+            padding: 8px;               /* Dá um respiro interno entre o texto e a borda da célula */
+        }
+
+        td.dado{
+            /* Estiliza uma célula específica individualmente */
+            background-color: yellow;
+        }
+    </style>
+</head>
+<body>
+    <h1>Minha primeira tabela</h1>
+    <!--
+        HIERARQUIA DE TABELAS (simples)
+        TABLE = TABELA
+            TABLE ROW (tr) = LINHA DA TABELA
+                TABLE HEADER (th) = CABEÇALHO DA TABELA (título da coluna/linha, já vem em negrito e centralizado)
+                TABLE DATA (td) = DADO DE TABELA (célula comum com o conteúdo)
+    -->
+    <table>
+        <!-- <tr> (Table Row): cria uma linha horizontal. Tudo que estiver dentro dela fica lado a lado -->
+        <tr class="linha"> <!-- Primeira linha -->
+            <!-- <td> (Table Data): cria cada célula/coluna dentro da linha -->
+            <td>A1</td>
+            <td>B1</td>
+            <td>C1</td>
+        </tr>
+
+        <tr> <!-- Segunda linha -->
+            <td>A2</td>
+            <td>B2</td>
+            <td>C2</td>
+        </tr>
+
+        <tr> <!-- Terceira linha -->
+            <td>A3</td>
+            <td>B3</td>
+            <td>C3</td>
+        </tr>
+
+        <tr> <!-- Quarta linha -->
+            <td>A4</td>
+            <td class="dado">B4</td> <!-- Classe aplicada em apenas uma célula para destacá-la das demais -->
+            <td>C4</td>
+        </tr>
+        
+        <!-- Se uma linha tiver menos células (<td>) que as de cima, o navegador deixa os espaços vazios à direita -->
+        <tr>
+            <td>A5</td>
+            <td>B5</td>
+        </tr>
+
+        <tr>
+            <td>A6</td>
+        </tr>
+    </table>
+</body>
+</html>
