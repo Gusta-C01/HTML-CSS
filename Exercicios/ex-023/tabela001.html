@@ -11,7 +11,7 @@
 
         table{
             width: 400px;               /* Define a largura total da tabela (as colunas se dividem dentro desse espaço) */
-            height: 400px;
+            height: 400px;              /* Define a altura total da tabela (as linhas dividem essa altura igualmente) */
             border-collapse: collapse;  /* Junta as bordas das células numa linha única. 'separate' é o padrão (deixa um espaço entre cada célula) */
         }
 
@@ -20,13 +20,16 @@
             border: 1px solid black;
             padding: 8px;               /* Dá um respiro interno entre o texto e a borda da célula */
 
-            /* alinhamento horizontal */
-            text-align: center; /* left/esquerda, right/direita */
+            /* Alinhamento horizontal (eixo X - esquerda, centro ou direita) */
+            text-align: center;         /* left (padrão) / center / right */
 
-            /*alinhamento vertical */
-            vertical-align: middle; /* bottom/baixo, middle/meio alinhamento padrão, top/topo */
+            /* Alinhamento vertical (eixo Y - só funciona assim em células de tabela ou elementos table-cell) */
+            vertical-align: middle;     /* top (topo) / middle (meio - padrão das tabelas) / bottom (baixo) */
         }
+
         .numero{
+            /* Boa prática em planilhas e tabelas de dados: valores numéricos e moedas costumam ser alinhados à direita 
+               para facilitar a leitura das casas decimais (unidade embaixo de unidade) */
             text-align: right;
         }
 
@@ -53,6 +56,7 @@
         <tr> <!-- Segunda linha -->
             <td>A2</td>
             <td>B2</td>
+            <!-- A classe .numero sobrescreve o 'text-align: center' definido no seletor td por ter maior especificidade -->
             <td class="numero">C2</td>
         </tr>
 
@@ -67,7 +71,6 @@
             <td>B4</td>
             <td>C4</td>
         </tr>
-        
         
     </table>
 </body>
