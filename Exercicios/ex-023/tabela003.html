@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabelas</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        table{
+            border-collapse: collapse; /* Junta as bordas para que a mesclagem pareça um bloco único e limpo */
+            width: 300px;
+        }
+
+        td{
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mesclagem de Células</h1>
+    <!--
+        GRADE ORIGINAL ANTES DE MESCLAR (4 linhas x 3 colunas = 12 células):
+        [ A ] [ B ] [ C ]
+        [ D ] [ E ] [ F ]
+        [ G ] [ H ] [ I ]
+        [ J ] [ L ] [ M ]
+
+        REGRA DE OURO DA MESCLAGEM:
+        Quando uma célula se expande para ocupar o espaço de outra, você PRECISA apagar
+        a tag <td> da célula "engolida" no HTML, senão a tabela empurra tudo para fora!
+    -->
+    <table>
+        <!-- LINHA 1 -->
+        <tr>
+            <td>A</td>
+            <!-- colspan="2" (Column Span = Expansão de Coluna):
+                 Faz a célula B crescer HORIZONTALMENTE (para a direita), ocupando 2 colunas (o lugar dela + o lugar onde ficaria o C).
+                 Por isso, a célula C foi apagada desta linha. -->
+            <td colspan="2">B</td>
+        </tr>
+
+        <!-- LINHA 2 -->
+        <tr>
+            <!-- rowspan="3" (Row Span = Expansão de Linha):
+                 Faz a célula D crescer VERTICALMENTE (para baixo), ocupando 3 linhas de altura (o lugar dela na Linha 2 + o lugar do G na Linha 3 + o lugar do J na Linha 4).
+                 Por isso, não existirão primeiras células nas Linhas 3 e 4! -->
+            <td rowspan="3">D</td>
+
+            <!-- Célula E fica normal no meio (1 linha x 1 coluna) -->
+            <td>E</td>
+
+            <!-- rowspan="2":
+                 Faz a célula F crescer VERTICALMENTE (para baixo), ocupando 2 linhas de altura (o lugar dela na Linha 2 + o lugar do I na Linha 3).
+                 Por isso, a célula I foi apagada da Linha 3. -->
+            <td rowspan="2">F</td>
+        </tr>
+
+        <!-- LINHA 3 -->
+        <tr>
+            <!-- Parece que só tem 1 célula aqui, mas na verdade os 3 espaços estão ocupados:
+                 - Coluna 1: já está ocupada pelo D (que desceu da Linha 2 com rowspan="3")
+                 - Coluna 2: ocupada pelo H (única célula nova escrita nesta linha)
+                 - Coluna 3: já está ocupada pelo F (que desceu da Linha 2 com rowspan="2") -->
+            <td>H</td>
+        </tr>
+
+        <!-- LINHA 4 -->
+        <tr>
+            <!-- Coluna 1: ainda está ocupada pelo D (último andar do rowspan="3" que começou na Linha 2) -->
+            <!-- colspan="2":
+                 Faz a célula M crescer HORIZONTALMENTE (para a direita), ocupando as Colunas 2 e 3 juntas (onde ficariam L e M). -->
+            <td colspan="2">M</td>
+        </tr>
+    </table>
+</body>
+</html>

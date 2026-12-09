@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabelas</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        table{
+            border-collapse: collapse; /* Une as bordas das células para não ficarem linhas duplas */
+        }
+
+        caption{
+            font-size: 1.3em;
+            font-weight: bold;
+            padding: 10px;
+        }
+
+        th, td{
+            border: 1px solid black;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Exercicio de Tabelas</h1>
+    <table>
+        <caption>
+            Filmes Favoritos
+        </caption>
+        <thead>
+            <tr>
+               <!-- scope="col": indica que este título ("Grupos") pertence a UMA ÚNICA coluna abaixo dele (a Coluna 1). -->
+               <th scope="col">Grupos</th>
+
+               <!-- scope="col": indica que este título ("Nomes") pertence a UMA ÚNICA coluna abaixo dele (a Coluna 2). -->
+               <th scope="col">Nomes</th>
+
+               <!-- scope="colgroup": usado quando o <th> tem colspan="2" ou maior!
+                    Como "Filmes" ocupa 3 colunas (Colunas 3, 4 e 5), ele não manda em uma coluna só,
+                    mas sim em um GRUPO DE COLUNAS abaixo dele. -->
+               <th colspan="3" scope="colgroup">Fimes</th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <!-- scope="row": mesmo ocupando 4 colunas na largura (colspan="4"), o dado que ele descreve ("1000")
+                     está na MESMA LINHA horizontal ao lado dele, e não em várias linhas abaixo. Por isso usa "row" e não "rowgroup"! -->
+                <th colspan="4" scope="row">Total</th>
+                <td>1000</td>
+            </tr>
+        </tfoot>
+        <tbody>
+            <tr>
+                <!-- scope="rowgroup": usado quando o <th> tem rowspan="2" ou maior!
+                     Como "Mulheres" se estica verticalmente por 3 linhas (Ana, Beatriz e Cláudia),
+                     ele serve de título para todo esse GRUPO DE LINHAS. -->
+                <th rowspan="3" scope="rowgroup">Mulheres</th>
+                <td>Ana Maria Santos</td>
+                <td>Alien</td>
+                <td>Rambo</td>
+                <td>Vingadores</td>
+            </tr>
+            <tr>
+                <!-- As próximas duas linhas não têm a primeira célula porque o <th rowspan="3"> de "Mulheres" já está ocupando esse espaço -->
+                <td>Beatriz Souza</td>
+                <td>Hulk</td>
+                <td>Inception</td>
+                <td>Batman</td>
+            </tr>
+            <tr>
+                <td>Cláudia Melo</td>
+                <td>oblivion</td>
+                <td>Matrix</td>
+                <td>Big Hero</td>
+            </tr>
+            <tr>
+                <!-- scope="rowgroup": mesmo motivo acima — "Homens" ocupa 3 linhas de altura (rowspan="3"),
+                     agrupando as linhas de Bruno, Daniel e Fabiano sob este cabeçalho. -->
+                <th rowspan="3" scope="rowgroup">Homens</th>
+                <td>Bruno Mendonça</td>
+                <td>Intocáveis</td>
+                <td>Amnésia</td>
+                <td>Gladiador</td>
+            </tr>
+            <tr>
+                <td>Daniael Lourenço</td>
+                <td>Wall-E</td>
+                <td>Oldboy</td>
+                <td>Dangal</td>
+            </tr>
+            <tr>
+                <td>Fabiano Mota</td>
+                <td>Star Wars V</td>
+                <td>Taxi Driver</td>
+                <td>Toy Story</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
