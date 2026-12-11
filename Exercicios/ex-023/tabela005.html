@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio de Tabelas</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        table{
+            width: 500px;
+            border-collapse: collapse; /* Junta as bordas das células numa linha única */
+        }
+
+        caption{
+            font-size: 1.3em;          /* Tamanho da letra 30% maior que o padrão */
+            font-weight: bolder;       /* Deixa o título da tabela bem encorpado/negrito */
+            padding: 10px;
+        }
+
+        th, td{
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        /* 
+           EXEMPLO 1: JEITO ANTIGO / INDIVIDUAL (Sem colgroup)
+           Criava uma classe genérica (.destaque) e tinha que sair colando
+           class="destaque" em cada <tr> (linha inteira) ou em cada <td> (célula por célula).
+            */
+        .destaque{
+            background-color: chartreuse;
+        }
+
+        /* 
+           EXEMPLO 2: UMA CLASSE POR COLUNA NO <colgroup>
+           Cada <col> recebe sua própria classe e cor individual no CSS.
+            */
+        col.cnome{
+            background-color: chartreuse; /* Pinta a 1ª coluna inteira (Nome) */
+        }
+
+        col.csexo{
+            background-color: yellow;     /* Pinta a 2ª coluna inteira (Sexo) */
+        }
+
+        /* 
+           EXEMPLO 3: AGRUPANDO COLUNAS NO CSS (Usando vírgula)
+           Mantém as tags <col> separadas no HTML, mas junta os seletores no CSS
+           para aplicar a mesma cor em duas ou mais colunas diferentes:
+
+           col.csexo, col.cidade {
+               background-color: yellow;
+           }
+           */
+
+        /* 
+           EXEMPLO 4: AGRUPANDO COLUNAS VIZINHAS COM SPAN NO HTML
+           Cria uma classe única para um bloco de colunas lado a lado (ex: span="2"):
+
+           col.cgrupo {
+               background-color: red;
+           }
+           */
+
+        /* 
+           EXEMPLO 5: EFEITO ZEBRADO VERTICAL ENTRE COLUNAS (Alternando classes)
+           Cria duas classes genéricas de cor (.amarelo e .vermelho) e vai alternando
+           nas tags <col> (ou usando span="2" no meio) para pintar colunas inteiras:
+
+           .amarelo {
+               background-color: yellow;
+           }
+
+           .vermelho {
+               background-color: red;
+           }
+            */
+    </style>
+</head>
+<body>
+    <h1>Exercicio de Tabelas</h1>
+
+    <table>
+        <!--
+            <colgroup>: mapeia as colunas verticais da tabela da esquerda para a direita.
+            Cada <col> corresponde a uma coluna na ordem exata em que aparecem nos <tr> abaixo:
+            1ª coluna: Nome | 2ª coluna: Sexo | 3ª coluna: Idade | 4ª coluna: Profissão
+        -->
+        <colgroup>
+            <!-- JEITO ATUAL ATIVO NO SEU CÓDIGO (1 <col> para cada coluna): -->
+            <col class="cnome">
+            <col class="csexo">
+            <col class="cidade">
+            <col class="cprof"> <!-- cada col é uma linha -->
+
+            <!--
+                OUTROS JEITOS QUE O PROFESSOR MOSTROU NA AULA (Para consulta):
+
+                1) Usando span="2" para juntar colunas vizinhas (Sexo + Idade juntas):
+                <col class="cnome">
+                <col class="cgrupo" span="2">
+                <col class="cprof">
+
+                2) Alternando cores direto nas colunas (1ª amarela, 2ª e 3ª vermelhas, 4ª amarela):
+                <col class="amarelo">
+                <col class="vermelho" span="2">
+                <col class="amarelo">
+            -->
+        </colgroup>
+
+        <caption>Cadastro</caption>
+            <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">Sexo</th>
+                <th scope="col">Idade</th>
+                <th scope="col">Profissão</th>
+            </tr>
+            <tr>
+                <td>Ana Maria</td>
+                <td>F</td>
+                <td>25</td>
+                <td>Jornalista</td>
+            </tr>
+            <tr>
+                <td>Cláudio</td>
+                <td>M</td>
+                <td>28</td>
+                <td>programador</td>
+            </tr>
+            <tr>
+                <td>Gustavo</td>
+                <td>M</td>
+                <td>42</td>
+                <td>professor</td>
+            </tr>
+            <tr>
+                <td>Helio</td>
+                <td>M</td>
+                <td>19</td>
+                <td>Vendedor</td>
+            </tr>
+            <tr>
+                <td>Maria</td>
+                <td>F</td>
+                <td>39</td>
+                <td>Medica</td>
+            </tr>
+            <tr>
+                <td>Otávio</td>
+                <td>M</td>
+                <td>22</td>
+                <td>Nutricionista</td>
+            </tr>
+    </table>
+</body>
+</html>

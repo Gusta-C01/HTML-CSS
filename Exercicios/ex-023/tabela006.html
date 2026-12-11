@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabelas Responsivas</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        table{
+            /* Junta as bordas das células numa linha única, evitando o espaçamento duplo padrão */
+            border-collapse: collapse;
+        }
+
+        caption{
+            /* 1.2em: aumenta a letra em 20% em relação ao tamanho padrão do documento (geralmente 16px -> ~19.2px) */
+            font-size: 1.2em;
+            /* bolder: deixa o peso da fonte um nível mais grosso/negrito que o elemento pai */
+            font-weight: bolder;
+            /* Cria um respiro de 20px em todos os lados (cima, baixo, esquerda, direita) do título da tabela */
+            padding: 20px;
+        }
+
+        th, td{
+            /* Seletor agrupado (vírgula): aplica a mesma borda e espaçamento interno tanto nos títulos (<th>) quanto nos dados (<td>) */
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        tr:nth-child(even){
+            /* Pseudoclasse estrutural: seleciona automaticamente todas as linhas PARES (2ª, 4ª, 6ª...) para criar o efeito zebrado.
+               Nota: como não colocamos 'tbody > tr', ela também conta as linhas do <thead> se houver */
+            background-color: rgb(228, 228, 228);
+        }
+
+        /* ==========================================================================
+           CONTROLE DE TRANSBORDAMENTO (OVERFLOW) PARA TABELAS RESPONSIVAS
+           ==========================================================================
+           Por que envelopar a <table> numa <div id="container">?
+           Porque a tag <table> sozinha não cria barra de rolagem interna quando fica maior que a tela do celular:
+           ela estoura a largura da página inteira (criando rolagem horizontal no <body> todo, o que quebra o layout).
+           Colocando a tabela dentro de uma <div> com 'overflow-x: auto', APENAS a tabela rola para o lado,
+           mantendo o título (<h1>) e os parágrafos (<p>) parados no lugar!
+        */
+        div#container{
+            /* overflow-x: controla o que acontece quando o conteúdo transborda na HORIZONTAL (esquerda/direita) */
+            overflow-x: auto;
+
+            /* OUTROS EIXOS E VALORES POSSÍVEIS DE OVERFLOW (Para consulta):
+               - overflow-x: ... -> Controla apenas a largura (eixo horizontal).
+               - overflow-y: ... -> Controla apenas a altura (eixo vertical, ex: caixa com altura fixa de 300px).
+               - overflow: ...   -> Shorthand (atalho) que aplica a regra nos DOIS eixos (X e Y) ao mesmo tempo.
+
+               VALORES QUE VOCÊ PODE USAR NO OVERFLOW:
+               1. visible (Padrão): O conteúdo simplesmente vaza para fora da caixa sem cortar nada.
+               2. auto (Mais usado): Só mostra a barra de rolagem SE o conteúdo não couber na tela. Se couber, a barra some.
+               3. scroll: Mostra a barra de rolagem SEMPRE (mesmo em telas gigantes onde a tabela cabe inteira).
+               4. hidden: Corta e esconde tudo o que passar do limite da caixa, sem criar barra de rolagem (o usuário não vê o resto).
+            */
+        }
+    </style>
+</head>
+<body>
+    <h1>Tabelas em telas pequenas</h1>
+    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Accusamus eligendi error laudantium nulla deleniti sapiente dicta, consequatur dolores quisquam minima, cumque laboriosam excepturi distinctio veniam suscipit itaque labore, autem odit?</p>
+
+    <!-- A <div> funciona como uma "janela" ou "moldura" do tamanho da tela do dispositivo.
+         Quando a tabela de 13 colunas é maior que a tela, ela desliza por dentro dessa <div> -->
+    <div id="container">
+        <table>
+            <caption>Tabelas Responsivas</caption>
+            <thead>
+                <tr>
+                    <!-- Como temos 13 colunas (Produto + 12 meses), em telas estreitas (celular)
+                         essa largura ultrapassa o tamanho da tela, ativando o overflow-x: auto -->
+                    <th>Produto</th>
+                    <th>Jan</th>
+                    <th>Fev</th>
+                    <th>Mar</th>
+                    <th>Abr</th>
+                    <th>Mai</th>
+                    <th>Jun</th>
+                    <th>Jul</th>
+                    <th>Ago</th>
+                    <th>Set</th>
+                    <th>Out</th>
+                    <th>Nov</th>
+                    <th>Dez</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>TV 40"</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>07</td>
+                    <td>12</td>
+                    <td>12</td>
+                    <td>10</td>
+                    <td>05</td>
+                    <td>02</td>
+                    <td>01</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>16</td>
+                </tr>
+                <tr>
+                    <td>Home Theater</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>07</td>
+                    <td>12</td>
+                    <td>12</td>
+                    <td>10</td>
+                    <td>05</td>
+                    <td>02</td>
+                    <td>01</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>16</td>
+                </tr>
+                <tr>
+                    <td>Sansung Galaxy S20</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>07</td>
+                    <td>12</td>
+                    <td>12</td>
+                    <td>10</td>
+                    <td>05</td>
+                    <td>02</td>
+                    <td>01</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>16</td>
+                </tr>
+                <tr>
+                    <td>iPad Mini</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>07</td>
+                    <td>12</td>
+                    <td>12</td>
+                    <td>10</td>
+                    <td>05</td>
+                    <td>02</td>
+                    <td>01</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>16</td>
+                </tr>
+                <tr>
+                    <td>Play Station 4</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>07</td>
+                    <td>12</td>
+                    <td>12</td>
+                    <td>10</td>
+                    <td>05</td>
+                    <td>02</td>
+                    <td>01</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>16</td>
+                </tr>
+                <tr>
+                    <td>Lava louças</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>07</td>
+                    <td>12</td>
+                    <td>12</td>
+                    <td>10</td>
+                    <td>05</td>
+                    <td>02</td>
+                    <td>01</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>16</td>
+                </tr>
+                <tr>
+                    <td>Amazon Echo</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>07</td>
+                    <td>12</td>
+                    <td>12</td>
+                    <td>10</td>
+                    <td>05</td>
+                    <td>02</td>
+                    <td>01</td>
+                    <td>01</td>
+                    <td>04</td>
+                    <td>16</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
