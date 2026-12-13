@@ -16,16 +16,34 @@
     margin: 0;
 }
 
+header{
+    padding: 50px;
+    background-color: #525258;
+    color: #F4F4F5;
+    font-family: var(--font-titulo);
+}
+
+nav{
+    background-color: #525258;
+    padding: 10px;
+}
+
+a{
+    color: #F4F4F5;
+    padding: 10px;
+}
 
 body{
     text-align: center;
+    background-color: #121214;
+    color: #F4F4F5;
 }
 a.externo::after{
     content: '\00A0\1F517';
 }
 
 table{
-    
+    background-color: ;
     border-collapse: collapse;
 }
 
