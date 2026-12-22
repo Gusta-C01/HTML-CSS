@@ -8,7 +8,7 @@
     --cor-secundaria: #29292E;
     --cor-texto: #F4F4F5;
     --font-titulo:'Orbitron', sans-serif;
-    --font-texto: 'Inter', sans-serif;
+    --font-texto: 'robot', sans-serif;
 }
 
 *{
@@ -43,7 +43,7 @@ a.externo::after{
 }
 
 table{
-    background-color: ;
+    background-color: var(--cor-secundaria);
     border-collapse: collapse;
 }
 
@@ -72,10 +72,27 @@ section.imagem{
     /* fixed: Trava a imagem de fundo na tela do navegador (viewport) em vez de deixá-la rolar junto com o texto. 
     É essa linha que cria o efeito Parallax (a página desliza como uma janela por cima da foto parada). */
     background-attachment: fixed;
-    background: cover;
+    background-size: cover;
+    background-position: center center;
+    padding: 200px;
 
 }
 
+section.imagem > div{
+    display: inline-block;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    max-width: 600px;
+}
+
 section#img01{
+    background-image: url(../imagens/interlagos.jpg);
+}
+
+section#img02{
     background-image: url(../imagens/carro.jpg);
+}
+
+div#conteiner{
+    overflow-x: auto;
 }
