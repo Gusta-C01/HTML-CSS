@@ -8,7 +8,7 @@
     --cor-secundaria: #29292E;
     --cor-texto: #F4F4F5;
     --font-titulo:'Orbitron', sans-serif;
-    --font-texto: 'robot', sans-serif;
+    --font-texto: 'roboto', sans-serif;
 }
 
 *{
@@ -45,6 +45,7 @@ a.externo::after{
 table{
     background-color: var(--cor-secundaria);
     border-collapse: collapse;
+    margin: auto; /* centraliza a tabela */
 }
 
 th,td{
@@ -74,7 +75,7 @@ section.imagem{
     background-attachment: fixed;
     background-size: cover;
     background-position: center center;
-    padding: 200px;
+    padding: 150px 20px;  
 
 }
 
@@ -95,4 +96,15 @@ section#img02{
 
 div#conteiner{
     overflow-x: auto;
+}
+
+/* Destaca a coluna do Piloto Campeão com uma cor sutil */
+col.c-piloto {
+    background-color: #3f3f46;
+}
+
+/* Exemplo: muda a cor de fundo ou largura das duas últimas colunas (Vitórias e Pontos) */
+col.c-numeros {
+    background-color: #202024;
+    width: 90px;
 }

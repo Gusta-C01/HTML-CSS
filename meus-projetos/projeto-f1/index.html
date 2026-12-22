@@ -15,8 +15,8 @@
     <nav>
         <a href="#">Início</a>
         <a href="maquinas.html">Máquinas Lendarias</a>
-        <a href="https://www.statsf1.com/pt/statistiques/pilote/champion/nombre.aspx" target="_blank" >Campeões</a>
-        <a href="https://www.formula1.com" target="_blank">Site Oficial F1</a>
+        <a href="https://www.statsf1.com/pt/statistiques/pilote/champion/nombre.aspx" target="_blank" class="externo" rel="external">Campeões</a>
+        <a href="https://www.formula1.com" target="_blank" class="externo" rel="external">Site Oficial F1</a>
     </nav>
     <main>
         <h1>A Evolução da Fórmula 1</h1>
@@ -61,9 +61,18 @@
             </div>
        </section>
 
-        <section id="campeos">
+        <section id="campeoes">
             <div id="conteiner">
                 <table>
+
+                    <colgroup>
+                        <col class="c-era">
+                        <col class="c-equipe">
+                        <col class="c-ano">
+                        <col class="c-piloto">
+                        <col class="c-numeros" span="2"> <!-- Abraça as 2 últimas colunas juntas (Vitórias e Pontos) -->
+                    </colgroup>
+
                     <caption>Eras de Domínio & Campeões da Fórmula 1 </caption>
                     <thead>
                         <tr>
