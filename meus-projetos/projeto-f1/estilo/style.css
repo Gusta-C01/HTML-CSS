@@ -108,3 +108,13 @@ col.c-numeros {
     background-color: #202024;
     width: 90px;
 }
+
+caption{
+    padding: 10px;
+    font-weight: bold;
+}
+
+thead{
+    background-color: var(--cor-destaque);
+    
+}
